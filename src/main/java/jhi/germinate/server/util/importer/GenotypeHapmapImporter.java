@@ -180,6 +180,8 @@ public class GenotypeHapmapImporter extends AbstractFlatFileImporter
 				}
 			}
 
+			Set<String> distinctMarkerNames = new HashSet<>();
+
 			int counter = 1;
 			while ((line = br.readLine()) != null)
 			{
@@ -194,6 +196,13 @@ public class GenotypeHapmapImporter extends AbstractFlatFileImporter
 
 				if (StringUtils.isEmpty(markerName))
 					addImportResult(ImportStatus.GENERIC_MISSING_REQUIRED_VALUE, counter, "Marker name missing.");
+				else
+				{
+					if (distinctMarkerNames.contains(markerName))
+						addImportResult(ImportStatus.GENERIC_DUPLICATE_VALUE, counter, "Duplicate marker found: " + markerName);
+
+					distinctMarkerNames.add(markerName);
+				}
 				if (!StringUtils.isEmpty(position))
 				{
 					try

@@ -4,11 +4,15 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f2ba9ad8-314a-49cf-af88-d8503bc989cf" name="Default Changelist" comment="- ADD: Added conversion of PUIDs to links IF they are DOIs.&#10;-">
+    <list default="true" id="f2ba9ad8-314a-49cf-af88-d8503bc989cf" name="Default Changelist" comment="- CHG: Changed `[null]` values showing up for Dublin Core.&#10;-">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/lib/germinate-core-5.0.0.jar" beforeDir="false" afterPath="$PROJECT_DIR$/lib/germinate-core-5.0.0.jar" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/DatasheetImporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/DatasheetImporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/GenotypeFlatFileImporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/GenotypeFlatFileImporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/GenotypeHapmapImporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/GenotypeHapmapImporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/ImageImporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/ImageImporter.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/TraitDataImporter.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/TraitDataImporter.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/cli/AbstractTransposableGenotypeImporterCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/cli/AbstractTransposableGenotypeImporterCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/cli/FlatFileGenotypeImporterCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/cli/FlatFileGenotypeImporterCommand.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/cli/HapmapGenotypeImporterCommand.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/cli/HapmapGenotypeImporterCommand.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -37,6 +41,17 @@
               <path>
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
                 <item name="germinate-importer" type="f1a62948:ProjectNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="germinate-importer" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+              </path>
+              <path>
+                <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
+                <item name="germinate-importer" type="f1a62948:ProjectNode" />
+                <item name="Tasks" type="e4a08cd1:TasksNode" />
+                <item name="build" type="c8890929:TasksNode$1" />
               </path>
               <path>
                 <item name="" type="6a2764b6:ExternalProjectsStructure$RootNode" />
@@ -95,61 +110,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000000000000002" />
-      <entry key="S2" value="1.0002473897749085" />
-      <entry key="S5" value="1.0604026745704282" />
-      <entry key="S10" value="1.502992327142699" />
-      <entry key="S30" value="4.242760625228678" />
-      <entry key="S60" value="7.742512031513719" />
-      <entry key="M2" value="13.573841286941112" />
-      <entry key="M5" value="31.372635750224163" />
-      <entry key="M10" value="62.08413009894652" />
-      <entry key="M15" value="84.61682429052695" />
-      <entry key="M30" value="120.31396017672728" />
-      <entry key="H1" value="145.65087610578206" />
-      <entry key="H2" value="160.83007772481153" />
-      <entry key="H4" value="169.1494954504281" />
-      <entry key="D1" value="176.48652129356952" />
-      <entry key="W1" value="177.78282806106517" />
+      <entry key="MS100" value="8.846245298825036E-13" />
+      <entry key="MS500" value="0.0040210712490636015" />
+      <entry key="S2" value="0.4283885269417393" />
+      <entry key="S5" value="1.4362654215602582" />
+      <entry key="S10" value="3.1052631848877272" />
+      <entry key="S30" value="9.71751560688598" />
+      <entry key="S60" value="15.824178193761414" />
+      <entry key="M2" value="24.788771072494523" />
+      <entry key="M5" value="48.532267359246" />
+      <entry key="M10" value="83.4158096371484" />
+      <entry key="M15" value="110.38094095836809" />
+      <entry key="M30" value="156.6657639059778" />
+      <entry key="H1" value="192.0484006686426" />
+      <entry key="H2" value="214.1774266434923" />
+      <entry key="H4" value="226.58698887248022" />
+      <entry key="D1" value="237.69111873823442" />
+      <entry key="W1" value="239.66831243365786" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="2.1104938401978763E-284" />
-      <entry key="MS500" value="1.959820659977021E-57" />
-      <entry key="S2" value="1.0163678230588313E-14" />
-      <entry key="S5" value="4.640206833076824E-6" />
-      <entry key="S10" value="0.004062382282166524" />
-      <entry key="S30" value="0.40723164212851876" />
-      <entry key="S60" value="1.5117348246118902" />
-      <entry key="M2" value="3.6859596018508887" />
-      <entry key="M5" value="9.961063839446801" />
-      <entry key="M10" value="19.732006167707855" />
-      <entry key="M15" value="26.60363654465771" />
-      <entry key="M30" value="37.23203258450061" />
-      <entry key="H1" value="44.64657911052257" />
-      <entry key="H2" value="49.04953322691263" />
-      <entry key="H4" value="51.45193605149636" />
-      <entry key="D1" value="53.5648104932165" />
-      <entry key="W1" value="53.9375672837336" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000020778114038" />
+      <entry key="S5" value="1.0061574207980373" />
+      <entry key="S10" value="1.1186152433008087" />
+      <entry key="S30" value="2.4393429465613066" />
+      <entry key="S60" value="4.2710996665913346" />
+      <entry key="M2" value="6.648602284367067" />
+      <entry key="M5" value="12.281742312273039" />
+      <entry key="M10" value="21.671182890730705" />
+      <entry key="M15" value="29.24577835860444" />
+      <entry key="M30" value="42.373470027759275" />
+      <entry key="H1" value="52.41834724631841" />
+      <entry key="H2" value="58.69168828735623" />
+      <entry key="H4" value="62.20557570597922" />
+      <entry key="D1" value="65.34711095797374" />
+      <entry key="W1" value="65.90621481635867" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.4059726879988669E-6" />
-      <entry key="MS500" value="0.06754533762745965" />
-      <entry key="S2" value="0.5099311090557237" />
-      <entry key="S5" value="0.8105195653649877" />
-      <entry key="S10" value="1.3193312274396443" />
-      <entry key="S30" value="4.44843670744113" />
-      <entry key="S60" value="9.059495475985573" />
-      <entry key="M2" value="17.094512852801454" />
-      <entry key="M5" value="41.19678619790834" />
-      <entry key="M10" value="81.68841680946021" />
-      <entry key="M15" value="111.10602874418596" />
-      <entry key="M30" value="157.46535480904146" />
-      <entry key="H1" value="190.2487596206379" />
-      <entry key="H2" value="209.8527435868954" />
-      <entry key="H4" value="220.587305894435" />
-      <entry key="D1" value="230.0488756819633" />
-      <entry key="W1" value="231.72004190052294" />
+      <entry key="MS100" value="0.001480191959483011" />
+      <entry key="MS500" value="0.27247990140419076" />
+      <entry key="S2" value="1.0404750082193075" />
+      <entry key="S5" value="2.181238612937032" />
+      <entry key="S10" value="4.0192054254101945" />
+      <entry key="S30" value="11.977478120849575" />
+      <entry key="S60" value="19.943972595762283" />
+      <entry key="M2" value="31.30927881865841" />
+      <entry key="M5" value="60.69409526026821" />
+      <entry key="M10" value="104.96759293605881" />
+      <entry key="M15" value="139.51453137052292" />
+      <entry key="M30" value="198.95430080070705" />
+      <entry key="H1" value="244.41304299359166" />
+      <entry key="H2" value="272.8387162431888" />
+      <entry key="H4" value="288.77636655972435" />
+      <entry key="D1" value="303.0353806987491" />
+      <entry key="W1" value="305.57411644672425" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -207,7 +222,7 @@
       <recent name="jhi.germinate.server.util.importer.task" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.McpdImporter">
+  <component name="RunManager" selected="Gradle.germinate-importer [build]">
     <configuration name="McpdImporter" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="jhi.germinate.server.util.importer.McpdImporter" />
       <module name="germinate-importer.main" />
@@ -306,9 +321,9 @@
     </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.McpdImporter" />
         <item itemvalue="Gradle.germinate-importer [build]" />
         <item itemvalue="Gradle.germinate-importer [clean]" />
+        <item itemvalue="Application.McpdImporter" />
         <item itemvalue="Application.ShapefileImporter" />
         <item itemvalue="Application.TraitDataImporter (5)" />
       </list>
@@ -917,7 +932,7 @@
       <option name="project" value="LOCAL" />
       <updated>1687766661697</updated>
     </task>
-    <option name="localTasksCounter" value="91" />
+    <option name="localTasksCounter" value="92" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -948,7 +963,6 @@
   <component name="VcsManagerConfiguration">
     <option name="CHECK_CODE_SMELLS_BEFORE_PROJECT_COMMIT" value="false" />
     <option name="CHECK_NEW_TODO" value="false" />
-    <MESSAGE value="- CHG: Added germplasm display name based on new database field." />
     <MESSAGE value="- FIX: Fixed taxonomy creation issues during MCPD import.&#10;-" />
     <MESSAGE value="- CHG: Adjust trait min max limits if required." />
     <MESSAGE value="- CHG: Updated Gradle to 8.8&#10;- CHG: Removed dataset lookup. Each upload results in a new dataset.&#10;- FIX: Fixed issues with non-breakable whitespaces." />
@@ -973,14 +987,15 @@
     <MESSAGE value="- ADD: Added ontology reference links during import." />
     <MESSAGE value="- ADD: Added study details codegen stuff." />
     <MESSAGE value="- ADD: Added conversion of PUIDs to links IF they are DOIs.&#10;-" />
-    <option name="LAST_COMMIT_MESSAGE" value="- ADD: Added conversion of PUIDs to links IF they are DOIs.&#10;-" />
+    <MESSAGE value="- CHG: Changed `[null]` values showing up for Dublin Core.&#10;-" />
+    <option name="LAST_COMMIT_MESSAGE" value="- CHG: Changed `[null]` values showing up for Dublin Core.&#10;-" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
       <breakpoints>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/GenotypeHapmapImporter.java</url>
-          <line>315</line>
+          <line>324</line>
           <option name="timeStamp" value="13" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
@@ -1010,12 +1025,12 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/GenotypeFlatFileImporter.java</url>
-          <line>307</line>
+          <line>319</line>
           <option name="timeStamp" value="29" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/GenotypeFlatFileImporter.java</url>
-          <line>462</line>
+          <line>474</line>
           <option name="timeStamp" value="30" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
@@ -1045,7 +1060,7 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/GenotypeFlatFileImporter.java</url>
-          <line>237</line>
+          <line>249</line>
           <option name="timeStamp" value="66" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
@@ -1170,12 +1185,12 @@
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/GenotypeFlatFileImporter.java</url>
-          <line>199</line>
+          <line>211</line>
           <option name="timeStamp" value="120" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/jhi/germinate/server/util/importer/GenotypeFlatFileImporter.java</url>
-          <line>228</line>
+          <line>240</line>
           <option name="timeStamp" value="121" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">

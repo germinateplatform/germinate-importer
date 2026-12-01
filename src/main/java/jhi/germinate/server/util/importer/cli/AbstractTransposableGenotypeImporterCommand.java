@@ -9,7 +9,7 @@ public abstract class AbstractTransposableGenotypeImporterCommand extends Abstra
 			names = {"-go", "--genotype-orientation"},
 			paramLabel = "genotypeOrientation",
 			required = true,
-			defaultValue = "GERMPLASM_BY_MARKERS",
+			defaultValue = "GENOTYPE_GERMPLASM_BY_MARKER",
 			description = "Orientation of this genotype file. Either one of: ${COMPLETION-CANDIDATES}"
 	)
 	protected DataOrientation genotypeOrientation;

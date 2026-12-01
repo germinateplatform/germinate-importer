@@ -32,13 +32,13 @@ import static jhi.germinate.server.database.codegen.tables.Variables.VARIABLES;
  */
 public class ImageImporter extends AbstractImporter
 {
-	private final Map<String, Integer>         traitNameToId   = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
-	private final Map<String, ViewTableImages> filenameToImage = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+	private final Map<String, Integer>         variableNameToId = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+	private final Map<String, ViewTableImages> filenameToImage  = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 	private final Map<String, Integer>         tagToImageTagId = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 	private final Map<String, Integer>         imageTypeToId   = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 
 	private final Set<Integer> germplasmIds = new HashSet<>();
-	private final Set<Integer> traitIds     = new HashSet<>();
+	private final Set<Integer> variableIds  = new HashSet<>();
 
 	private List<String> validReferenceTypes = Arrays.asList("germinatebase", "phenotypes");
 
@@ -68,7 +68,7 @@ public class ImageImporter extends AbstractImporter
 		try (Connection conn = Database.getConnection())
 		{
 			DSLContext context = Database.getContext(conn);
-			context.selectFrom(VARIABLES).forEach(g -> traitNameToId.put(g.getName(), g.getId()));
+			context.selectFrom(VARIABLES).forEach(g -> variableNameToId.put(g.getName(), g.getId()));
 			context.selectFrom(IMAGETAGS).forEach(g -> tagToImageTagId.put(g.getTagName(), g.getId()));
 			context.selectFrom(IMAGETYPES).forEach(g -> imageTypeToId.put(g.getReferenceTable(), g.getId()));
 		}
@@ -170,7 +170,7 @@ public class ImageImporter extends AbstractImporter
 																contains = germplasmLookup.containsGermplasmId(intId);
 																break;
 															case "phenotypes":
-																contains = traitNameToId.containsValue(intId);
+																contains = variableNameToId.containsValue(intId);
 																break;
 														}
 
@@ -208,7 +208,7 @@ public class ImageImporter extends AbstractImporter
 															}
 															break;
 														case "phenotypes":
-															contains = traitNameToId.containsKey(name);
+															contains = variableNameToId.containsKey(name);
 															break;
 													}
 
@@ -360,8 +360,8 @@ public class ImageImporter extends AbstractImporter
 													germplasmIds.add(intId);
 													break;
 												case "phenotypes":
-													intId = traitNameToId.get(name);
-													traitIds.add(intId);
+													intId = variableNameToId.get(name);
+													variableIds.add(intId);
 													break;
 											}
 										}
@@ -374,7 +374,7 @@ public class ImageImporter extends AbstractImporter
 												break;
 											case "phenotypes":
 												imageTypeId = imageTypeToId.get("phenotypes");
-												traitIds.add(intId);
+												variableIds.add(intId);
 												break;
 										}
 
@@ -465,7 +465,7 @@ public class ImageImporter extends AbstractImporter
 	protected void postImport()
 	{
 		importJobStats.setGermplasm(germplasmIds.size());
-		importJobStats.setTraits(traitIds.size());
+		importJobStats.setTraits(variableIds.size());
 		importJobStats.setImages(filenameToImage.size());
 
 		// Create a backup copy of the uploaded file and link it to the newly created dataset.

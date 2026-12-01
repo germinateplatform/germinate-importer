@@ -10,7 +10,7 @@ import picocli.CommandLine;
 		mixinStandardHelpOptions = true,
 		versionProvider = jhi.germinate.GerminateCommandVersion.class
 )
-public class FlatFileGenotypeImporterCommand extends AbstractImporterCommand
+public class FlatFileGenotypeImporterCommand extends AbstractTransposableGenotypeImporterCommand
 {
 	public static final String[] CMD_ARGS = {"import", "genotype", "flat"};
 

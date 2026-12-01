@@ -1463,6 +1463,8 @@ public class TraitDataImporter extends DatasheetImporter
 
 					Date date = null;
 
+					traitIds.add(trait.getVariableId());
+
 					if (datesRow != null)
 						date = getCellValueDate(datesRow, c);
 

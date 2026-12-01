@@ -171,15 +171,27 @@ public class GenotypeFlatFileImporter extends AbstractFlatFileImporter
 			{
 				addImportResult(ImportStatus.GENOTYPE_MISSING_ROW, -1, "Markers row empty");
 			}
-			else if (positions == null)
+			else
+			{
+				Set<String> distinctMarkerNames = new HashSet<>();
+
+				for (String markerName : markers)
+				{
+					if (distinctMarkerNames.contains(markerName))
+						addImportResult(ImportStatus.GENERIC_DUPLICATE_VALUE, -1, "Duplicate marker found: " + markerName);
+
+					distinctMarkerNames.add(markerName);
+				}
+			}
+			if (positions == null)
 			{
 				addImportResult(ImportStatus.GENOTYPE_MISSING_ROW, -1, "Marker position row is missing.");
 			}
-			else if (chromosomes == null)
+			if (chromosomes == null)
 			{
 				addImportResult(ImportStatus.GENOTYPE_MISSING_ROW, -1, "Marker chromosomes row is missing.");
 			}
-			else if (!CollectionUtils.isEmpty(positions) || !CollectionUtils.isEmpty(chromosomes))
+			if (!CollectionUtils.isEmpty(positions) || !CollectionUtils.isEmpty(chromosomes))
 			{
 				if (positions.length != chromosomes.length || positions.length != markers.length)
 					addImportResult(ImportStatus.GENOTYPE_HEADER_LENGTH_MISMATCH, -1, "Mismatch between markers, positions and chromosomes.");
