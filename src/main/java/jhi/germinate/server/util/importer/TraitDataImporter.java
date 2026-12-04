@@ -248,7 +248,7 @@ public class TraitDataImporter extends DatasheetImporter
 				long dateCount = datesRows.stream().filter(r -> !allCellsEmpty(r)).count();
 
 				// If there is date information
-				if (dateCount > 1 && datesRows.get(0).getCellCount() > 1)
+				if (dateCount > 1 && datesRows.getFirst().getCellCount() > 1)
 				{
 					// But there aren't the same number of germplasm
 					if (dataCount != dateCount)
@@ -257,7 +257,7 @@ public class TraitDataImporter extends DatasheetImporter
 					}
 					else
 					{
-						boolean areEqual = areEqual(dataRows.get(0), datesRows.get(0));
+						boolean areEqual = areEqual(dataRows.getFirst(), datesRows.getFirst());
 
 						if (!areEqual)
 						{
@@ -268,6 +268,10 @@ public class TraitDataImporter extends DatasheetImporter
 						{
 							for (int i = 1; i < dataRows.size(); i++)
 							{
+								Row dataRow = dataRows.get(i);
+								if (allCellsEmpty(dataRow))
+									continue;
+
 								Row datesRow = datesRows.get(i);
 
 								// Germplasm identifier isn't identical
@@ -1069,12 +1073,12 @@ public class TraitDataImporter extends DatasheetImporter
 				  {
 					  // Map headers to their index
 					  s.openStream()
-					   .skip(1)
+					   .skip(2)
 					   .findFirst()
 					   .ifPresent(this::getVariableHeaderMapping);
 					  // Check the sheet
 					  s.openStream()
-					   .skip(2)
+					   .skip(3)
 					   .forEachOrdered(this::checkVariable);
 				  }
 				  catch (IOException e)
@@ -1178,7 +1182,7 @@ public class TraitDataImporter extends DatasheetImporter
 		try
 		{
 			s.openStream()
-			 .skip(1)
+			 .skip(3)
 			 .forEachOrdered(r -> {
 				 if (allCellsEmpty(r))
 					 return;
@@ -1371,7 +1375,7 @@ public class TraitDataImporter extends DatasheetImporter
 			if (dates != null)
 				datesRows = dates.read();
 
-			if (datesRows != null && (datesRows.size() < 2 || datesRows.get(0).getCellCount() < 4))
+			if (datesRows != null && (datesRows.size() < 2 || datesRows.getFirst().getCellCount() < 4))
 				datesRows = null;
 
 			Row headerRow = dataRows.get(0);
@@ -1441,10 +1445,10 @@ public class TraitDataImporter extends DatasheetImporter
 			for (int r = 1; r < dataRows.size(); r++)
 			{
 				Row dataRow = dataRows.get(r);
-				Row datesRow = (datesRows == null || r > datesRows.size() - 1) ? null : datesRows.get(r);
-
 				if (allCellsEmpty(dataRow))
 					continue;
+
+				Row datesRow = (datesRows == null || r > datesRows.size() - 1) ? null : datesRows.get(r);
 
 				for (int c = this.traitColumnStartIndex; c < dataRow.getCellCount(); c++)
 				{
