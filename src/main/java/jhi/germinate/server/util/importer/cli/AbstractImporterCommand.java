@@ -136,7 +136,7 @@ public abstract class AbstractImporterCommand implements Callable<Integer>
 			if (args.existingImportJobArgs != null && args.existingImportJobArgs.jobId != null)
 				jobId = args.existingImportJobArgs.jobId;
 			else
-				jobId = AbstractImporter.createImportJobFromCommandline(new String[]{databaseServer, databaseName, databasePort, databaseUsername, databasePassword, args.newImportJobArgs.germinateFolder, args.newImportJobArgs.inputFile, args.newImportJobArgs.runType.name()}, getDataImportJobsDatatype());
+				jobId = AbstractImporter.createImportJobFromCommandline(new String[]{databaseServer, databaseName, databasePort, databaseUsername, databasePassword, args.newImportJobArgs.germinateFolder, args.newImportJobArgs.inputFile, args.newImportJobArgs.runType.name(), Integer.toString(args.newImportJobArgs.userId)}, getDataImportJobsDatatype());
 
 			// Create a new instance of the importer
 			Constructor<?> constructor = clazz.getConstructor(Integer.class);

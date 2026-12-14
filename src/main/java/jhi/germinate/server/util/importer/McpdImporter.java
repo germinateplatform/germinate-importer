@@ -46,7 +46,7 @@ public class McpdImporter extends AbstractExcelImporter
 	/**
 	 * Required column headers
 	 */
-	private static final String[] COLUMN_HEADERS = {"PUID", "INSTCODE", "ACCENUMB", "COLLNUMB", "COLLCODE", "COLLNAME", "COLLINSTADDRESS", "COLLMISSID", "GENUS", "SPECIES", "SPAUTHOR", "SUBTAXA", "SUBTAUTHOR", "CROPNAME", "ACCENAME", "ACQDATE", "ORIGCTY", "COLLSITE", "DECLATITUDE", "LATITUDE", "DECLONGITUDE", "LONGITUDE", "COORDUNCERT", "COORDDATUM", "GEOREFMETH", "ELEVATION", "COLLDATE", "BREDCODE", "BREDNAME", "SAMPSTAT", "ANCEST", "COLLSRC", "DONORCODE", "DONORNAME", "DONORNUMB", "OTHERNUMB", "DUPLSITE", "DUPLINSTNAME", "STORAGE", "MLSSTAT", "REMARKS"};
+	private static final String[] COLUMN_HEADERS = {"PUID", "INSTCODE", "ACCENUMB", "DISPLAYNAME", "COLLNUMB", "COLLCODE", "COLLNAME", "COLLINSTADDRESS", "COLLMISSID", "GENUS", "SPECIES", "SPAUTHOR", "SUBTAXA", "SUBTAUTHOR", "CROPNAME", "ACCENAME", "ACQDATE", "ORIGCTY", "COLLSITE", "DECLATITUDE", "LATITUDE", "DECLONGITUDE", "LONGITUDE", "COORDUNCERT", "COORDDATUM", "GEOREFMETH", "ELEVATION", "COLLDATE", "BREDCODE", "BREDNAME", "SAMPSTAT", "ANCEST", "COLLSRC", "DONORCODE", "DONORNAME", "DONORNUMB", "OTHERNUMB", "DUPLSITE", "DUPLINSTNAME", "STORAGE", "MLSSTAT", "REMARKS"};
 
 	private       Map<String, Integer>              columnNameToIndex;
 	private final Set<String>                       foundAccenumb   = new HashSet<>();
@@ -191,7 +191,7 @@ public class McpdImporter extends AbstractExcelImporter
 
 			// Check if all columns are there
 			Arrays.stream(COLUMN_HEADERS).forEach(c -> {
-				if (!columnNameToIndex.containsKey(c)) addImportResult(ImportStatus.GENERIC_MISSING_COLUMN, -1, c);
+				if (!Objects.equals(c, "DISPLAYNAME") && !columnNameToIndex.containsKey(c)) addImportResult(ImportStatus.GENERIC_MISSING_COLUMN, -1, c);
 			});
 		}
 		catch (IllegalStateException e)
@@ -1075,9 +1075,12 @@ public class McpdImporter extends AbstractExcelImporter
 	{
 		Germplasm germplasm = new Germplasm();
 
-		String displayName = getCellValue(r, columnNameToIndex, McpdField.ACCENAME.name());
-		if (StringUtils.isEmpty(displayName))
-			displayName = getCellValue(r, columnNameToIndex, McpdField.ACCENUMB.name());
+		// Get first match here.
+		String displayName = StringUtils.coalesce(
+				getCellValue(r, columnNameToIndex, McpdField.DISPLAYNAME.name()),
+				getCellValue(r, columnNameToIndex, McpdField.ACCENAME.name()),
+				getCellValue(r, columnNameToIndex, McpdField.ACCENUMB.name())
+		);
 
 		germplasm.germinatebase.setNumber(getCellValue(r, columnNameToIndex, McpdField.ACCENAME.name()));
 		germplasm.mcpd.setAccename(getCellValue(r, columnNameToIndex, McpdField.ACCENAME.name()));
