@@ -3,7 +3,7 @@ package jhi.germinate.server.util.importer;
 import jhi.germinate.server.Database;
 import jhi.germinate.server.database.codegen.enums.DataImportJobsDatatype;
 import jhi.germinate.server.database.codegen.tables.records.*;
-import jhi.germinate.server.database.pojo.ImportStatus;
+import jhi.germinate.server.database.pojo.*;
 import jhi.germinate.server.util.*;
 import jhi.germinate.server.util.importer.task.*;
 import jhi.germinate.server.util.importer.util.GermplasmNotFoundException;
@@ -222,6 +222,10 @@ public class GenotypeFlatFileImporter extends AbstractFlatFileImporter
 
 				String germplasm = line.substring(0, index);
 
+				StringEncodingUtils.Result status = StringEncodingUtils.check(germplasm);
+				if (status.isSuspicious())
+					addImportResult(ImportStatus.GENERIC_INVALID_ENCODING, counter, germplasm, ImportResult.StatusType.WARNING);
+
 				try
 				{
 					germplasmLookup.getGermplasmId(germplasm);
@@ -363,15 +367,18 @@ public class GenotypeFlatFileImporter extends AbstractFlatFileImporter
 				markerIdsInFile.add(id);
 			}
 
+			// If it doesn't, check if the experiment exists
 			ExperimentsRecord experiment = context.selectFrom(EXPERIMENTS)
-												  .where(EXPERIMENTS.EXPERIMENT_NAME.eq(headerMapping.get("dataset")))
+												  .where(EXPERIMENTS.EXPERIMENT_NAME.isNotDistinctFrom("Generic Experiment"))
+												  .and(EXPERIMENTS.DESCRIPTION.isNotDistinctFrom("A generic experiment to which every uploaded dataset will be assigned initially."))
 												  .fetchAny();
 
 			if (experiment == null)
 			{
+				// If it doesn't, create it
 				experiment = context.newRecord(EXPERIMENTS);
-				experiment.setExperimentName(headerMapping.get("dataset"));
-				experiment.setCreatedOn(new Timestamp(System.currentTimeMillis()));
+				experiment.setExperimentName("Generic Experiment");
+				experiment.setDescription("A generic experiment to which every uploaded dataset will be assigned initially.");
 				experiment.store();
 			}
 

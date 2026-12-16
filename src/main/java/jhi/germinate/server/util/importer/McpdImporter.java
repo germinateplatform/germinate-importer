@@ -3,7 +3,7 @@ package jhi.germinate.server.util.importer;
 import jhi.germinate.server.Database;
 import jhi.germinate.server.database.codegen.enums.*;
 import jhi.germinate.server.database.codegen.tables.records.*;
-import jhi.germinate.server.database.pojo.ImportStatus;
+import jhi.germinate.server.database.pojo.*;
 import jhi.germinate.server.util.*;
 import org.dhatim.fastexcel.reader.*;
 import org.dhatim.fastexcel.reader.Row;
@@ -233,6 +233,10 @@ public class McpdImporter extends AbstractExcelImporter
 			alreadyFoundInFile = foundAccenumb.contains(accenumb);
 			foundAccenumb.add(accenumb);
 		}
+
+		StringEncodingUtils.Result status = StringEncodingUtils.check(accenumb);
+		if (status.isSuspicious())
+			addImportResult(ImportStatus.GENERIC_INVALID_ENCODING, r.getRowNum(), accenumb, ImportResult.StatusType.WARNING);
 
 		// If it's not an update, but ACCENUMB found in the database OR it's a duplicate in the file, add error
 		if ((gidToId.containsKey(accenumb) && !jobDetails.getIsUpdate()) || alreadyFoundInFile)

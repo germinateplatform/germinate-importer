@@ -852,6 +852,11 @@ public abstract class DatasheetImporter extends AbstractExcelImporter
 				  if (CollectionUtils.isEmptyOrNull(dublinCore.getSubject()))
 					  dublinCore.setSubject(null);
 
+				  String[] tags = null;
+				  if (!CollectionUtils.isEmpty(dublinCore.getSubject())) {
+					  tags = dublinCore.getSubject();
+				  }
+
 				  if (datasetId != null)
 				  {
 					  // Check if the dataset exists with the specified BrAPI studyDbId
@@ -884,6 +889,7 @@ public abstract class DatasheetImporter extends AbstractExcelImporter
 					  dataset.setName(name);
 					  dataset.setDatasetStateId(this.jobDetails.getDatasetstateId());
 					  dataset.setDescription(description);
+					  dataset.setTags(tags);
 
 					  index = metadataLabelToRowIndex.get("Contact");
 					  if (index != null)
